@@ -1,8 +1,8 @@
 pipeline {
-    agent any
-    
-    tools {
-        nodejs 'node20' 
+    agent {
+        docker {
+            image 'node:20'
+        }
     }
 
     stages {
@@ -30,7 +30,6 @@ pipeline {
         stage('Simulação de Deploy') {
             steps {
                 echo 'Deploy realizado com sucesso em ambiente de testes!'
-
             }
         }
     }
